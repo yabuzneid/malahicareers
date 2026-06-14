@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+/* ─── CSS Custom Properties ─────────────────────────────── */
+:root {
+  --brand-blue:         #2D4495;
+  --brand-blue-dark:    #1e3070;
+  --brand-blue-light:   #EEF1FA;
+  --brand-green:        #36A680;
+  --brand-green-light:  #E8F5F1;
+  --brand-yellow:       #F8B81A;
+  --brand-yellow-light: #FEF7E0;
+
+  /* shadcn/ui compatible design tokens */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 99%;
+  --card-foreground: 0 0% 14%;
+  --primary: 235 100% 60%;
+  --primary-foreground: 0 0% 98%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 0 0% 96%;
+  --accent-foreground: 0 0% 20%;
+  --border: 0 0% 92%;
+  --input: 214 32% 91%;
+  --ring: 227 53% 38%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --radius: 0.8rem;
+}
+
+/* ─── Direction-aware font switching ────────────────────── */
+[dir="rtl"] { font-family: 'Tajawal', sans-serif; }
+[dir="ltr"] { font-family: 'Montserrat', sans-serif; }
+
+.rtl { direction: rtl; text-align: right; }
+.ltr { direction: ltr; text-align: left; }
+
+/* ─── Shared component classes ──────────────────────────── */
+@layer components {
+
+  /* Standard input / select / textarea */
+  .inp {
+    @apply w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm
+           bg-white text-gray-800 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-brand-blue/30
+           focus:border-brand-blue transition-colors;
+  }
+
+  /* Error variant — layered on top of .inp */
+  .inp-error {
+    @apply border-red-400 focus:ring-red-300 bg-red-50;
+  }
+
+  /* Primary CTA — blue fill */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-blue text-white font-semibold
+           px-5 py-2.5 rounded-xl text-sm
+           hover:bg-brand-blue-dark active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed transition-all;
+  }
+
+  /* Secondary — outlined blue */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           border border-brand-blue text-brand-blue font-semibold
+           px-5 py-2.5 rounded-xl text-sm bg-white
+           hover:bg-brand-blue-light active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed transition-all;
+  }
+
+  /* Danger */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2
+           bg-red-500 text-white font-semibold
+           px-5 py-2.5 rounded-xl text-sm
+           hover:bg-red-600 disabled:opacity-50 transition-all;
+  }
+
+  /* Status / label badge */
+  .badge {
+    @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+}
+
+/* ─── Bubble background decoration (brand Pattern II) ───── */
+.bubble-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Large blue circle — top-right */
+.bubble-bg::before {
+  content: '';
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 9999px;
+  top: -160px;
+  right: -160px;
+  background: rgba(45, 68, 149, 0.10);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Medium green circle — bottom-left */
+.bubble-bg::after {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 9999px;
+  bottom: -100px;
+  left: -80px;
+  background: rgba(54, 166, 128, 0.09);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Small yellow accent circle — positioned inline via JSX */
+.bubble-yellow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 9999px;
+  background: rgba(248, 184, 26, 0.10);
+  pointer-events: none;
+  z-index: 0;
+}
